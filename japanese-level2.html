@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Японский — Уровень 2</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a22;
+      --accent: #ff6b9d;
+      --accent2: #7c5cff;
+      --text: #e8e8ed;
+      --muted: #9898a6;
+      --border: #2a2a35;
+      --success: #2ecc71;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-top: 20px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .speed-control, .voice-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .speed-control label, .voice-control label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .speed-control input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 150px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .speed-control input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      cursor: pointer;
+      border: none;
+    }
+
+    .speed-value {
+      min-width: 42px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .voice-control select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      max-width: 260px;
+      outline: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    nav button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      color: white;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .num-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .num-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .num-card .digit {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent2);
+      display: block;
+    }
+
+    .num-card .ja {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 4px 0 2px;
+    }
+
+    .num-card .roman {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .particle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .particle-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .particle-item .p-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .particle-item .p-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .particle-item .p-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ex {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ex-ja { font-size: 1.1rem; font-weight: 600; }
+    .ex-ru { color: var(--muted); font-size: 0.9rem; }
+
+    .speak-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .speak-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .theme-title {
+      font-size: 1.1rem;
+      color: var(--accent2);
+      margin: 22px 0 10px;
+    }
+
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .word-item:hover { border-color: var(--accent2); }
+    .word-ja { font-size: 1.2rem; font-weight: 600; }
+    .word-rom { color: var(--muted); font-size: 0.9rem; }
+    .word-ru { color: var(--text); }
+
+    .sentence-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .s-ja {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .s-rom {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .s-ru { margin-bottom: 10px; }
+
+    .s-breakdown {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .s-breakdown strong { color: var(--accent); }
+
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .quiz-score {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .quiz-question {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .quiz-hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto 16px;
+    }
+
+    .quiz-options button {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .quiz-options button:hover { border-color: var(--accent2); }
+    .quiz-options button.correct {
+      background: #1a3a2a;
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .quiz-options button.wrong {
+      background: #3a1a1a;
+      border-color: #e74c3c;
+      color: #e74c3c;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .next-btn.show { display: inline-block; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .word-item {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+      }
+      .word-item .speak-btn {
+        grid-column: 2;
+        justify-self: end;
+      }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>日本語 · Уровень 2</h1>
+      <p>Числа · Частицы · Слова · Предложения</p>
+      <div class="controls">
+        <div class="speed-control">
+          <label for="speedSlider">Скорость</label>
+          <input type="range" id="speedSlider" min="0.5" max="1.5" step="0.05" value="0.85">
+          <span class="speed-value" id="speedValue">0.85×</span>
+        </div>
+        <div class="voice-control">
+          <label for="voiceSelect">Голос</label>
+          <select id="voiceSelect">
+            <option value="">Загрузка голосов...</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="active" data-tab="numbers">Числа</button>
+      <button data-tab="particles">Частицы</button>
+      <button data-tab="words">Слова</button>
+      <button data-tab="sentences">Предложения</button>
+      <button data-tab="quiz">Тренажёр</button>
+    </nav>
+
+    <section id="numbers" class="active">
+      <h2>Числа (1–10)</h2>
+      <p class="hint">Нажми, чтобы услышать</p>
+      <div class="num-grid" id="nums"></div>
+    </section>
+
+    <section id="particles">
+      <h2>Базовые частицы</h2>
+      <p class="hint">Частицы показывают роль слова в предложении.</p>
+      <div class="particle-list" id="particleList"></div>
+    </section>
+
+    <section id="words">
+      <h2>Тематические слова</h2>
+      <p class="hint">Нажми 🔊, чтобы прослушать</p>
+      <div id="wordsContainer"></div>
+    </section>
+
+    <section id="sentences">
+      <h2>Простые предложения</h2>
+      <p class="hint">Разбор + озвучка. Обрати внимание на частицы.</p>
+      <div id="sentenceList"></div>
+    </section>
+
+    <section id="quiz">
+      <h2>Тренажёр</h2>
+      <p class="hint">Выбери правильный вариант</p>
+      <div class="quiz-box">
+        <div class="quiz-score">Счёт: <span id="score">0</span> / <span id="total">0</span></div>
+        <div class="quiz-question" id="quizQuestion">...</div>
+        <div class="quiz-hint" id="quizHint"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <button class="next-btn" id="nextBtn">Следующий →</button>
+      </div>
+    </section>
+
+    <footer>
+      <a href="index.html">← Главная</a> ·
+      <a href="japanese-learning.html">Уровень 1</a> ·
+      Уровень 2 ·
+      <a href="japanese-level3.html">Уровень 3 →</a>
+    </footer>
+  </div>
+
+  <script>
+    const numbers = [
+      { n: 1, ja: '一', reading: 'いち', roman: 'ichi' },
+      { n: 2, ja: '二', reading: 'に', roman: 'ni' },
+      { n: 3, ja: '三', reading: 'さん', roman: 'san' },
+      { n: 4, ja: '四', reading: 'よん / し', roman: 'yon / shi' },
+      { n: 5, ja: '五', reading: 'ご', roman: 'go' },
+      { n: 6, ja: '六', reading: 'ろく', roman: 'roku' },
+      { n: 7, ja: '七', reading: 'なな / しち', roman: 'nana / shichi' },
+      { n: 8, ja: '八', reading: 'はち', roman: 'hachi' },
+      { n: 9, ja: '九', reading: 'きゅう / く', roman: 'kyuu / ku' },
+      { n: 10, ja: '十', reading: 'じゅう', roman: 'juu' },
+    ];
+
+    const particles = [
+      {
+        title: 'は (wa)',
+        desc: 'Тема предложения («что касается…»). Пишется は, читается «ва».',
+        examples: [
+          { ja: '私は学生です', roman: 'watashi wa gakusei desu', ru: 'Я — студент' },
+          { ja: '日本語は楽しいです', roman: 'nihongo wa tanoshii desu', ru: 'Японский — интересный' },
+        ]
+      },
+      {
+        title: 'が (ga)',
+        desc: 'Подлежащее / выделение (кто/что делает действие, или новое).',
+        examples: [
+          { ja: '友達が来ました', roman: 'tomodachi ga kimashita', ru: 'Пришёл друг' },
+          { ja: '天気がいいです', roman: 'tenki ga ii desu', ru: 'Погода хорошая' },
+        ]
+      },
+      {
+        title: 'を (o)',
+        desc: 'Дополнение (на что направлено действие). Пишется を, читается «о».',
+        examples: [
+          { ja: 'ご飯を食べます', roman: 'gohan o tabemasu', ru: 'Ем рис' },
+          { ja: '日本語を勉強します', roman: 'nihongo o benkyou shimasu', ru: 'Изучаю японский' },
+        ]
+      },
+      {
+        title: 'に (ni)',
+        desc: 'Направление / время / место нахождения («в», «на», «к»).',
+        examples: [
+          { ja: '学校に行きます', roman: 'gakkou ni ikimasu', ru: 'Иду в школу' },
+          { ja: '二時に会います', roman: 'niji ni aimasu', ru: 'Встретимся в 2 часа' },
+        ]
+      },
+      {
+        title: 'で (de)',
+        desc: 'Место действия / средство («в/на» — где происходит действие, или «на» транспорте).',
+        examples: [
+          { ja: 'カフェで勉強します', roman: 'kafe de benkyou shimasu', ru: 'Учу в кафе' },
+          { ja: '家で休みます', roman: 'uchi de yasumimasu', ru: 'Отдыхаю дома' },
+        ]
+      },
+    ];
+
+    const wordThemes = [
+      {
+        title: 'Семья',
+        words: [
+          { ja: '家族', roman: 'kazoku', ru: 'Семья' },
+          { ja: 'お母さん', roman: 'okaasan', ru: 'Мама' },
+          { ja: 'お父さん', roman: 'otousan', ru: 'Папа' },
+          { ja: '兄', roman: 'ani', ru: 'Старший брат' },
+          { ja: '姉', roman: 'ane', ru: 'Старшая сестра' },
+          { ja: '弟', roman: 'otouto', ru: 'Младший брат' },
+          { ja: '妹', roman: 'imouto', ru: 'Младшая сестра' },
+        ]
+      },
+      {
+        title: 'Еда',
+        words: [
+          { ja: 'ご飯', roman: 'gohan', ru: 'Рис / еда' },
+          { ja: '水', roman: 'mizu', ru: 'Вода' },
+          { ja: '肉', roman: 'niku', ru: 'Мясо' },
+          { ja: '魚', roman: 'sakana', ru: 'Рыба' },
+          { ja: '果物', roman: 'kudamono', ru: 'Фрукты' },
+          { ja: 'コーヒー', roman: 'koohii', ru: 'Кофе' },
+          { ja: '寿司', roman: 'sushi', ru: 'Суши' },
+        ]
+      },
+      {
+        title: 'Цвета',
+        words: [
+          { ja: '赤', roman: 'aka', ru: 'Красный' },
+          { ja: '青', roman: 'ao', ru: 'Синий' },
+          { ja: '黄色', roman: 'kiiro', ru: 'Жёлтый' },
+          { ja: '緑', roman: 'midori', ru: 'Зелёный' },
+          { ja: '黒', roman: 'kuro', ru: 'Чёрный' },
+          { ja: '白', roman: 'shiro', ru: 'Белый' },
+        ]
+      },
+      {
+        title: 'Места',
+        words: [
+          { ja: '家', roman: 'uchi / ie', ru: 'Дом' },
+          { ja: '学校', roman: 'gakkou', ru: 'Школа' },
+          { ja: '会社', roman: 'kaisha', ru: 'Компания / работа' },
+          { ja: 'カフェ', roman: 'kafe', ru: 'Кафе' },
+          { ja: '病院', roman: 'byouin', ru: 'Больница' },
+          { ja: '駅', roman: 'eki', ru: 'Станция' },
+        ]
+      },
+    ];
+
+    const sentences = [
+      {
+        ja: '私は学生です。',
+        roman: 'watashi wa gakusei desu.',
+        ru: 'Я студент.',
+        breakdown: '<strong>私</strong> (я) + <strong>は</strong> (тема) + <strong>学生</strong> (студент) + <strong>です</strong> (есть)'
+      },
+      {
+        ja: '日本語を勉強します。',
+        roman: 'nihongo o benkyou shimasu.',
+        ru: 'Я изучаю японский.',
+        breakdown: '<strong>日本語</strong> (японский) + <strong>を</strong> (дополнение) + <strong>勉強します</strong> (учу)'
+      },
+      {
+        ja: '友達がカフェに行きます。',
+        roman: 'tomodachi ga kafe ni ikimasu.',
+        ru: 'Друг идёт в кафе.',
+        breakdown: '<strong>友達</strong> (друг) + <strong>が</strong> (подлежащее) + <strong>カフェ</strong> (кафе) + <strong>に</strong> (направление) + <strong>行きます</strong> (идёт)'
+      },
+      {
+        ja: '今日は天気がいいです。',
+        roman: 'kyou wa tenki ga ii desu.',
+        ru: 'Сегодня хорошая погода.',
+        breakdown: '<strong>今日</strong> (сегодня) + <strong>は</strong> + <strong>天気</strong> (погода) + <strong>が</strong> + <strong>いい</strong> (хорошая)'
+      },
+      {
+        ja: '家でご飯を食べます。',
+        roman: 'uchi de gohan o tabemasu.',
+        ru: 'Дома ем рис.',
+        breakdown: '<strong>家</strong> (дом) + <strong>で</strong> (место действия) + <strong>ご飯</strong> (рис) + <strong>を</strong> + <strong>食べます</strong> (ем)'
+      },
+      {
+        ja: '明日二時に会います。',
+        roman: 'ashita niji ni aimasu.',
+        ru: 'Завтра встретимся в 2 часа.',
+        breakdown: '<strong>明日</strong> (завтра) + <strong>二時</strong> (2 часа) + <strong>に</strong> (время) + <strong>会います</strong> (встречаемся)'
+      },
+    ];
+
+    const quizData = [
+      { q: 'Какая частица темы?', hint: '私___学生です', options: ['は', 'が', 'を', 'に'], answer: 'は' },
+      { q: 'Какая частица подлежащего?', hint: '友達___来ました', options: ['が', 'は', 'を', 'で'], answer: 'が' },
+      { q: 'Какая частица дополнения?', hint: 'ご飯___食べます', options: ['を', 'が', 'に', 'は'], answer: 'を' },
+      { q: 'Частица направления / времени?', hint: '学校___行きます', options: ['に', 'で', 'を', 'は'], answer: 'に' },
+      { q: 'Частица места действия?', hint: 'カフェ___勉強します', options: ['で', 'に', 'を', 'が'], answer: 'で' },
+      { q: 'Как сказать «3»?', hint: '', options: ['さん', 'よん', 'ご', 'ろく'], answer: 'さん' },
+      { q: 'Как сказать «7»?', hint: '', options: ['なな', 'ろく', 'はち', 'きゅう'], answer: 'なな' },
+      { q: 'Как сказать «я студент»?', hint: '', options: ['私は学生です', '私が学生です', '私を学生です', '私に学生です'], answer: '私は学生です' },
+      { q: 'Как сказать «5»?', hint: '', options: ['ご', 'よん', 'ろく', 'さん'], answer: 'ご' },
+      { q: 'Как сказать «10»?', hint: '', options: ['じゅう', 'きゅう', 'はち', 'いち'], answer: 'じゅう' },
+    ];
+
+    let speechRate = 0.85;
+    let selectedVoice = null;
+
+    function speak(text, lang = 'ja-JP') {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = speechRate;
+      if (selectedVoice) u.voice = selectedVoice;
+      window.speechSynthesis.speak(u);
+    }
+
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    function loadVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const jaVoices = voices.filter(v => v.lang.startsWith('ja'));
+      const preferred = jaVoices.sort((a, b) => {
+        const score = (v) => {
+          const n = v.name.toLowerCase();
+          if (n.includes('google')) return 3;
+          if (n.includes('microsoft') || n.includes('haruka') || n.includes('kyoko')) return 2;
+          return 0;
+        };
+        return score(b) - score(a);
+      });
+
+      voiceSelect.innerHTML = '';
+      if (!preferred.length) {
+        voiceSelect.innerHTML = '<option value="">Японский голос не найден</option>';
+      } else {
+        preferred.forEach((v, i) => {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = `${v.name} (${v.lang})`;
+          voiceSelect.appendChild(opt);
+        });
+        selectedVoice = preferred[0];
+      }
+    }
+
+    if (window.speechSynthesis) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    voiceSelect.addEventListener('change', () => {
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('ja'));
+      const sorted = voices.sort((a, b) => {
+        const score = (v) => {
+          const n = v.name.toLowerCase();
+          if (n.includes('google')) return 3;
+          if (n.includes('microsoft') || n.includes('haruka') || n.includes('kyoko')) return 2;
+          return 0;
+        };
+        return score(b) - score(a);
+      });
+      selectedVoice = sorted[voiceSelect.value] || sorted[0];
+    });
+
+    document.getElementById('speedSlider').addEventListener('input', (e) => {
+      speechRate = parseFloat(e.target.value);
+      document.getElementById('speedValue').textContent = speechRate.toFixed(2) + '×';
+    });
+
+    function renderNumbers() {
+      document.getElementById('nums').innerHTML = numbers.map(item => `
+        <div class="num-card" onclick="speak('${item.reading}')">
+          <span class="digit">${item.n}</span>
+          <div class="ja">${item.ja}</div>
+          <div class="roman">${item.roman}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderParticles() {
+      document.getElementById('particleList').innerHTML = particles.map(p => `
+        <div class="particle-item">
+          <div class="p-title">${p.title}</div>
+          <div class="p-desc">${p.desc}</div>
+          <div class="p-examples">
+            ${p.examples.map(ex => `
+              <div class="ex">
+                <div>
+                  <div class="ex-ja">${ex.ja}</div>
+                  <div class="ex-ru">${ex.ru} · <span style="color:var(--muted)">${ex.roman}</span></div>
+                </div>
+                <button class="speak-btn" onclick="speak('${ex.ja}')">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWords() {
+      document.getElementById('wordsContainer').innerHTML = wordThemes.map(theme => `
+        <div class="theme-title">${theme.title}</div>
+        <div class="word-list">
+          ${theme.words.map(w => `
+            <div class="word-item">
+              <div class="word-ja">${w.ja}</div>
+              <div class="word-rom">${w.roman}</div>
+              <div class="word-ru">${w.ru}</div>
+              <button class="speak-btn" onclick="speak('${w.ja}')">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderSentences() {
+      document.getElementById('sentenceList').innerHTML = sentences.map(s => `
+        <div class="sentence-card">
+          <div class="s-ja">${s.ja}</div>
+          <div class="s-rom">${s.roman}</div>
+          <div class="s-ru">${s.ru}</div>
+          <div class="s-breakdown">${s.breakdown}</div>
+          <button class="speak-btn" style="margin-top:10px" onclick="speak('${s.ja}')">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    let score = 0, total = 0, currentQ = null, answered = false;
+
+    function startQuiz() {
+      answered = false;
+      document.getElementById('nextBtn').classList.remove('show');
+      currentQ = quizData[Math.floor(Math.random() * quizData.length)];
+      document.getElementById('quizQuestion').textContent = currentQ.q;
+      document.getElementById('quizHint').textContent = currentQ.hint || '';
+
+      const opts = [...currentQ.options].sort(() => Math.random() - 0.5);
+      document.getElementById('quizOptions').innerHTML = opts.map(o =>
+        `<button onclick="checkAnswer(this, '${o.replace(/'/g, "\\'")}')">${o}</button>`
+      ).join('');
+    }
+
+    function checkAnswer(btn, chosen) {
+      if (answered) return;
+      answered = true;
+      total++;
+      document.getElementById('total').textContent = total;
+
+      document.querySelectorAll('#quizOptions button').forEach(b => {
+        if (b.textContent === currentQ.answer) b.classList.add('correct');
+        else if (b === btn && chosen !== currentQ.answer) b.classList.add('wrong');
+        b.disabled = true;
+      });
+
+      if (chosen === currentQ.answer) {
+        score++;
+        document.getElementById('score').textContent = score;
+      }
+      document.getElementById('nextBtn').classList.add('show');
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', startQuiz);
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'quiz') startQuiz();
+      });
+    });
+
+    renderNumbers();
+    renderParticles();
+    renderWords();
+    renderSentences();
+  </script>
+</body>
+</html>
