@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Японский — Уровень 3</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a22;
+      --accent: #ff6b9d;
+      --accent2: #7c5cff;
+      --text: #e8e8ed;
+      --muted: #9898a6;
+      --border: #2a2a35;
+      --success: #2ecc71;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-top: 20px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .speed-control, .voice-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .speed-control label, .voice-control label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .speed-control input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 150px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .speed-control input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      cursor: pointer;
+      border: none;
+    }
+
+    .speed-value {
+      min-width: 42px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .voice-control select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      max-width: 260px;
+      outline: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    nav button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    nav button:hover, nav button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      color: white;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .rule-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .rule-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .rule-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ex {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ex-ja { font-size: 1.1rem; font-weight: 600; }
+    .ex-meta { color: var(--muted); font-size: 0.88rem; }
+
+    .speak-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .speak-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .verb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .verb-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .verb-item:hover { border-color: var(--accent2); }
+    .verb-dict { font-size: 1.15rem; font-weight: 600; }
+    .verb-polite { color: var(--accent); font-weight: 600; }
+    .verb-ru { color: var(--muted); font-size: 0.95rem; }
+
+    .sentence-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .s-ja {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .s-rom {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .s-ru { margin-bottom: 10px; }
+
+    .s-breakdown {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .s-breakdown strong { color: var(--accent); }
+
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .quiz-score {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .quiz-hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto 16px;
+    }
+
+    .quiz-options button {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .quiz-options button:hover { border-color: var(--accent2); }
+    .quiz-options button.correct {
+      background: #1a3a2a;
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .quiz-options button.wrong {
+      background: #3a1a1a;
+      border-color: #e74c3c;
+      color: #e74c3c;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .next-btn.show { display: inline-block; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .verb-item {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+      }
+      .verb-item .speak-btn {
+        grid-column: 2;
+        justify-self: end;
+      }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>日本語 · Уровень 3</h1>
+      <p>Глаголы · Вежливые формы · Времена</p>
+      <div class="controls">
+        <div class="speed-control">
+          <label for="speedSlider">Скорость</label>
+          <input type="range" id="speedSlider" min="0.5" max="1.5" step="0.05" value="0.85">
+          <span class="speed-value" id="speedValue">0.85×</span>
+        </div>
+        <div class="voice-control">
+          <label for="voiceSelect">Голос</label>
+          <select id="voiceSelect">
+            <option value="">Загрузка голосов...</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="active" data-tab="rules">Правила</button>
+      <button data-tab="verbs">Глаголы</button>
+      <button data-tab="tenses">Времена</button>
+      <button data-tab="sentences">Предложения</button>
+      <button data-tab="quiz">Тренажёр</button>
+    </nav>
+
+    <section id="rules" class="active">
+      <h2>Вежливая форма (ます-форма)</h2>
+      <p class="hint">Самая частая вежливая форма. Словарьная форма → ます-форма.</p>
+
+      <div class="rule-card">
+        <div class="rule-title">1. Группа I (う-глаголы)</div>
+        <div class="rule-desc">Окончание -u меняется на -i + ます</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">行く → 行きます</div>
+              <div class="ex-meta">идти · iku → ikimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('行きます')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">飲む → 飲みます</div>
+              <div class="ex-meta">пить · nomu → nomimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('飲みます')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">買う → 買います</div>
+              <div class="ex-meta">покупать · kau → kaimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('買います')">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">2. Группа II (る-глаголы)</div>
+        <div class="rule-desc">Отбрасываем る и добавляем ます</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">食べる → 食べます</div>
+              <div class="ex-meta">есть · taberu → tabemasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('食べます')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">見る → 見ます</div>
+              <div class="ex-meta">смотреть · miru → mimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('見ます')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">起きる → 起きます</div>
+              <div class="ex-meta">вставать · okiru → okimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('起きます')">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">3. Неправильные глаголы</div>
+        <div class="rule-desc">する и 来る — особые</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">する → します</div>
+              <div class="ex-meta">делать · suru → shimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('します')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">来る → 来ます</div>
+              <div class="ex-meta">приходить · kuru → kimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('来ます')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">勉強する → 勉強します</div>
+              <div class="ex-meta">учиться · benkyou suru → benkyou shimasu</div>
+            </div>
+            <button class="speak-btn" onclick="speak('勉強します')">🔊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="verbs">
+      <h2>Частые глаголы</h2>
+      <p class="hint">Словарьная форма → вежливое настоящее. Нажми 🔊</p>
+      <div class="verb-list" id="verbList"></div>
+    </section>
+
+    <section id="tenses">
+      <h2>Прошедшее и отрицание</h2>
+      <p class="hint">В ます-форме очень просто.</p>
+
+      <div class="rule-card">
+        <div class="rule-title">Прошедшее: 〜ました</div>
+        <div class="rule-desc">ます → ました</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">行きます → 行きました</div>
+              <div class="ex-meta">ходил(а) · ikimashita</div>
+            </div>
+            <button class="speak-btn" onclick="speak('行きました')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">食べます → 食べました</div>
+              <div class="ex-meta">ел(а) · tabemashita</div>
+            </div>
+            <button class="speak-btn" onclick="speak('食べました')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">します → しました</div>
+              <div class="ex-meta">делал(а) · shimashita</div>
+            </div>
+            <button class="speak-btn" onclick="speak('しました')">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">Отрицание: 〜ません</div>
+        <div class="rule-desc">ます → ません</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">行きます → 行きません</div>
+              <div class="ex-meta">не иду · ikimasen</div>
+            </div>
+            <button class="speak-btn" onclick="speak('行きません')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">食べます → 食べません</div>
+              <div class="ex-meta">не ем · tabemasen</div>
+            </div>
+            <button class="speak-btn" onclick="speak('食べません')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">します → しません</div>
+              <div class="ex-meta">не делаю · shimasen</div>
+            </div>
+            <button class="speak-btn" onclick="speak('しません')">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">Отрицание в прошлом: 〜ませんでした</div>
+        <div class="rule-desc">ません + でした</div>
+        <div class="rule-examples">
+          <div class="ex">
+            <div>
+              <div class="ex-ja">行きませんでした</div>
+              <div class="ex-meta">не ходил(а) · ikimasen deshita</div>
+            </div>
+            <button class="speak-btn" onclick="speak('行きませんでした')">🔊</button>
+          </div>
+          <div class="ex">
+            <div>
+              <div class="ex-ja">食べませんでした</div>
+              <div class="ex-meta">не ел(а) · tabemasen deshita</div>
+            </div>
+            <button class="speak-btn" onclick="speak('食べませんでした')">🔊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sentences">
+      <h2>Предложения с глаголами</h2>
+      <p class="hint">Разбор + озвучка</p>
+      <div id="sentenceList"></div>
+    </section>
+
+    <section id="quiz">
+      <h2>Тренажёр</h2>
+      <p class="hint">Выбери правильную форму</p>
+      <div class="quiz-box">
+        <div class="quiz-score">Счёт: <span id="score">0</span> / <span id="total">0</span></div>
+        <div class="quiz-question" id="quizQuestion">...</div>
+        <div class="quiz-hint" id="quizHint"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <button class="next-btn" id="nextBtn">Следующий →</button>
+      </div>
+    </section>
+
+    <footer>
+      <a href="index.html">← Главная</a> ·
+      <a href="japanese-level2.html">Уровень 2</a> ·
+      Уровень 3
+    </footer>
+  </div>
+
+  <script>
+    const verbs = [
+      { dict: '行く', polite: '行きます', ru: 'идти' },
+      { dict: '来る', polite: '来ます', ru: 'приходить' },
+      { dict: '食べる', polite: '食べます', ru: 'есть' },
+      { dict: '飲む', polite: '飲みます', ru: 'пить' },
+      { dict: '見る', polite: '見ます', ru: 'смотреть / видеть' },
+      { dict: '読む', polite: '読みます', ru: 'читать' },
+      { dict: '書く', polite: '書きます', ru: 'писать' },
+      { dict: '寝る', polite: '寝ます', ru: 'спать' },
+      { dict: '起きる', polite: '起きます', ru: 'вставать' },
+      { dict: '会う', polite: '会います', ru: 'встречать' },
+      { dict: '買う', polite: '買います', ru: 'покупать' },
+      { dict: 'する', polite: 'します', ru: 'делать' },
+      { dict: '勉強する', polite: '勉強します', ru: 'учиться' },
+      { dict: '働く', polite: '働きます', ru: 'работать' },
+      { dict: '好きだ', polite: '好きです', ru: 'нравиться' },
+      { dict: '住む', polite: '住みます', ru: 'жить' },
+      { dict: '分かる', polite: '分かります', ru: 'понимать' },
+      { dict: '知る', polite: '知ります', ru: 'знать' },
+    ];
+
+    const sentences = [
+      {
+        ja: '私は日本語を勉強します。',
+        roman: 'watashi wa nihongo o benkyou shimasu.',
+        ru: 'Я изучаю японский.',
+        breakdown: '<strong>勉強する</strong> → <strong>勉強します</strong> (вежливое настоящее)'
+      },
+      {
+        ja: '昨日友達に会いました。',
+        roman: 'kinou tomodachi ni aimashita.',
+        ru: 'Вчера встретил(а) друга.',
+        breakdown: '<strong>会う</strong> → <strong>会いました</strong> (прошедшее)'
+      },
+      {
+        ja: '明日学校に行きます。',
+        roman: 'ashita gakkou ni ikimasu.',
+        ru: 'Завтра пойду в школу.',
+        breakdown: '<strong>行く</strong> → <strong>行きます</strong>'
+      },
+      {
+        ja: 'ご飯を食べません。',
+        roman: 'gohan o tabemasen.',
+        ru: 'Не ем рис / еду.',
+        breakdown: '<strong>食べる</strong> → <strong>食べません</strong> (отрицание)'
+      },
+      {
+        ja: '映画を見ます。',
+        roman: 'eiga o mimasu.',
+        ru: 'Смотрю фильм.',
+        breakdown: '<strong>見る</strong> → <strong>見ます</strong>'
+      },
+      {
+        ja: 'コーヒーを飲みます。',
+        roman: 'koohii o nomimasu.',
+        ru: 'Пью кофе.',
+        breakdown: '<strong>飲む</strong> → <strong>飲みます</strong>'
+      },
+      {
+        ja: '今日働きます。',
+        roman: 'kyou hatarakimasu.',
+        ru: 'Сегодня работаю.',
+        breakdown: '<strong>働く</strong> → <strong>働きます</strong>'
+      },
+      {
+        ja: '日本語が好きです。',
+        roman: 'nihongo ga suki desu.',
+        ru: 'Мне нравится японский.',
+        breakdown: '<strong>好きだ</strong> → <strong>好きです</strong>'
+      },
+    ];
+
+    const quizData = [
+      { q: 'Вежливое настоящее от 行く (идти)?', hint: 'う-глагол', options: ['行きます', '行くます', '行ます', '行きです'], answer: '行きます' },
+      { q: 'Вежливое настоящее от 食べる (есть)?', hint: 'る-глагол', options: ['食べます', '食べるます', '食べますう', '食べです'], answer: '食べます' },
+      { q: 'Вежливое настоящее от する (делать)?', hint: 'неправильный', options: ['します', 'すます', 'するます', 'しです'], answer: 'します' },
+      { q: 'Вежливое настоящее от 見る (смотреть)?', hint: 'る-глагол', options: ['見ます', '見るます', '見ますう', '見です'], answer: '見ます' },
+      { q: 'Прошедшее время от 行く?', hint: '〜ました', options: ['行きました', '行きません', '行くました', '行きますした'], answer: '行きました' },
+      { q: 'Прошедшее время от 食べる?', hint: '〜ました', options: ['食べました', '食べません', '食べるました', '食べますした'], answer: '食べました' },
+      { q: 'Отрицание от 行く?', hint: '〜ません', options: ['行きません', '行きました', '行かないます', '行くません'], answer: '行きません' },
+      { q: 'Как сказать «не ем»?', hint: '', options: ['食べません', '食べました', '食べないます', '食べるません'], answer: '食べません' },
+      { q: 'Вежливое настоящее от 勉強する?', hint: 'する-глаголы', options: ['勉強します', '勉強するます', '勉強すます', '勉強です'], answer: '勉強します' },
+      { q: 'Вежливое настоящее от 飲む (пить)?', hint: 'う-глагол', options: ['飲みます', '飲むます', '飲ます', '飲みです'], answer: '飲みます' },
+    ];
+
+    let speechRate = 0.85;
+    let selectedVoice = null;
+
+    function speak(text, lang = 'ja-JP') {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = speechRate;
+      if (selectedVoice) u.voice = selectedVoice;
+      window.speechSynthesis.speak(u);
+    }
+
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    function loadVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const jaVoices = voices.filter(v => v.lang.startsWith('ja'));
+      const preferred = jaVoices.sort((a, b) => {
+        const score = (v) => {
+          const n = v.name.toLowerCase();
+          if (n.includes('google')) return 3;
+          if (n.includes('microsoft') || n.includes('haruka') || n.includes('kyoko')) return 2;
+          return 0;
+        };
+        return score(b) - score(a);
+      });
+
+      voiceSelect.innerHTML = '';
+      if (!preferred.length) {
+        voiceSelect.innerHTML = '<option value="">Японский голос не найден</option>';
+      } else {
+        preferred.forEach((v, i) => {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = `${v.name} (${v.lang})`;
+          voiceSelect.appendChild(opt);
+        });
+        selectedVoice = preferred[0];
+      }
+    }
+
+    if (window.speechSynthesis) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    voiceSelect.addEventListener('change', () => {
+      const voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('ja'));
+      const sorted = voices.sort((a, b) => {
+        const score = (v) => {
+          const n = v.name.toLowerCase();
+          if (n.includes('google')) return 3;
+          if (n.includes('microsoft') || n.includes('haruka') || n.includes('kyoko')) return 2;
+          return 0;
+        };
+        return score(b) - score(a);
+      });
+      selectedVoice = sorted[voiceSelect.value] || sorted[0];
+    });
+
+    document.getElementById('speedSlider').addEventListener('input', (e) => {
+      speechRate = parseFloat(e.target.value);
+      document.getElementById('speedValue').textContent = speechRate.toFixed(2) + '×';
+    });
+
+    function renderVerbs() {
+      document.getElementById('verbList').innerHTML = verbs.map(v => `
+        <div class="verb-item">
+          <div class="verb-dict">${v.dict}</div>
+          <div class="verb-polite">${v.polite}</div>
+          <div class="verb-ru">${v.ru}</div>
+          <button class="speak-btn" onclick="speak('${v.polite}')">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    function renderSentences() {
+      document.getElementById('sentenceList').innerHTML = sentences.map(s => `
+        <div class="sentence-card">
+          <div class="s-ja">${s.ja}</div>
+          <div class="s-rom">${s.roman}</div>
+          <div class="s-ru">${s.ru}</div>
+          <div class="s-breakdown">${s.breakdown}</div>
+          <button class="speak-btn" style="margin-top:10px" onclick="speak('${s.ja}')">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    let score = 0, total = 0, currentQ = null, answered = false;
+
+    function startQuiz() {
+      answered = false;
+      document.getElementById('nextBtn').classList.remove('show');
+      currentQ = quizData[Math.floor(Math.random() * quizData.length)];
+      document.getElementById('quizQuestion').textContent = currentQ.q;
+      document.getElementById('quizHint').textContent = currentQ.hint || '';
+
+      const opts = [...currentQ.options].sort(() => Math.random() - 0.5);
+      document.getElementById('quizOptions').innerHTML = opts.map(o =>
+        `<button onclick="checkAnswer(this, '${o.replace(/'/g, "\\'")}')">${o}</button>`
+      ).join('');
+    }
+
+    function checkAnswer(btn, chosen) {
+      if (answered) return;
+      answered = true;
+      total++;
+      document.getElementById('total').textContent = total;
+
+      document.querySelectorAll('#quizOptions button').forEach(b => {
+        if (b.textContent === currentQ.answer) b.classList.add('correct');
+        else if (b === btn && chosen !== currentQ.answer) b.classList.add('wrong');
+        b.disabled = true;
+      });
+
+      if (chosen === currentQ.answer) {
+        score++;
+        document.getElementById('score').textContent = score;
+      }
+      document.getElementById('nextBtn').classList.add('show');
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', startQuiz);
+
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'quiz') startQuiz();
+      });
+    });
+
+    renderVerbs();
+    renderSentences();
+  </script>
+</body>
+</html>
